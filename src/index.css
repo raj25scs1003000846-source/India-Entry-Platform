@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-primary: #102B46;
+  --color-navy-deep: #0A1B2E;
+  --color-royal-blue: #244D73;
+  --color-gold: #C69A55;
+  --color-gold-light: #D9B67A;
+  --color-gold-muted: #9E783B;
+  --color-ivory: #F7F4ED;
+  --color-ivory-dark: #EFEAE0;
+  --color-surface-light: #F2F4F7;
+  --color-text-primary: #172536;
+  --color-text-secondary: #667085;
+  --color-border-subtle: #E4E7EC;
+  --color-border-warm: #E5DFD3;
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--color-text-primary);
+    background-color: #FFFFFF;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #C69A55;
+    outline-offset: 2px;
+  }
+
+  /* Custom circular/pill focus indicators are rendered directly inside SVG stage nodes */
+  svg g[role="button"]:focus,
+  svg g[role="button"]:focus-visible {
+    outline: none !important;
+  }
+}
+
+/* Custom utility styles for subtle editorial textures & animations */
+.hero-taj-overlay {
+  background: linear-gradient(
+    96deg,
+    rgba(10, 27, 46, 0.80) 0%,
+    rgba(16, 43, 70, 0.62) 38%,
+    rgba(16, 43, 70, 0.20) 68%,
+    rgba(10, 27, 46, 0.14) 100%
+  );
+}
+
+@media (max-width: 768px) {
+  .hero-taj-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(10, 27, 46, 0.82) 0%,
+      rgba(16, 43, 70, 0.72) 55%,
+      rgba(10, 27, 46, 0.65) 100%
+    );
+  }
+}
+
+.gold-hairline {
+  background: linear-gradient(90deg, rgba(198, 154, 85, 0) 0%, rgba(198, 154, 85, 0.7) 50%, rgba(198, 154, 85, 0) 100%);
+}
+
+.subtle-grid-pattern {
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Editorial warm ivory architectural paper grid (Introduction Experience only) */
+.intro-ivory-grid {
+  background-color: #F7F4ED;
+  background-image:
+    linear-gradient(to right, rgba(16, 43, 70, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 43, 70, 0.055) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: -1px -1px;
+}
+
+.intro-sketch-blend {
+  mix-blend-mode: multiply;
+  filter: contrast(1.06) brightness(1.02);
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-label-mono {
+  font-family: var(--font-mono);
+}
+
+@keyframes pulseSlow {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulseSlow 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

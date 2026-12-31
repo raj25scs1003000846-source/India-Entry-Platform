@@ -1,0 +1,6 @@
+{
+  "name": "India Entry Platform",
+  "description": "Connecting global businesses to India with FDI eligibility diagnostics, entity comparison, document readiness, and CA/CS professional discovery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
